@@ -29,8 +29,8 @@ A modern, responsive portfolio website with contact form, PostgreSQL database, a
 
 ## Prerequisites
 
-- Node.js (v18+)
-- PostgreSQL (v12+)
+- Node.js (v20+)
+- PostgreSQL (v14+), such as a Neon database
 - npm
 
 ## Local Setup
@@ -49,11 +49,9 @@ npm install
 
 ### 2. Configure PostgreSQL Database
 
-1. Install and start PostgreSQL locally
-2. Create a database:
-```sql
-CREATE DATABASE portfolio_db;
-```
+Create a PostgreSQL database (for example, a Neon project) and copy its
+connection string. Use the pooled connection string when connecting from a
+hosted server.
 
 ### 3. Configure Environment Variables
 
@@ -63,27 +61,28 @@ cd server
 cp .env.example .env
 ```
 
-Edit `server/.env` with your PostgreSQL credentials and admin details:
+Edit `server/.env` with your PostgreSQL connection string and admin details.
+Use unique, randomly generated values for the secrets:
 ```env
 PORT=5000
 NODE_ENV=development
 
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=portfolio_db
-DB_USER=your_postgres_username
-DB_PASSWORD=your_postgres_password
+# PostgreSQL connection string (required; there is no SQLite fallback)
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=verify-full
 
-# JWT Secrets
-JWT_SECRET=your_super_secure_jwt_secret_key_here
-SESSION_SECRET=your_super_secure_session_secret_key_here
+# Authentication secret (at least 32 random characters)
+JWT_SECRET=replace_with_a_unique_random_secret
 
-# Admin Account
+# Admin account. The password hash is synchronized on startup.
 ADMIN_USERNAME=admin
-ADMIN_PASSWORD=your_secure_admin_password
+ADMIN_PASSWORD=replace_with_a_strong_unique_password
 ADMIN_EMAIL=admin@portfolio.local
+
+# Exact frontend origin allowed by CORS
+FRONTEND_URL=http://localhost:5173
 ```
+
+Do not commit `.env` or paste real credentials into source files.
 
 **Client (.env):**
 ```bash
@@ -95,12 +94,13 @@ The default `VITE_API_BASE_URL=http://localhost:5000` should work for local deve
 
 ### 4. Initialize Database
 
-```bash
-cd server
-node db/init.js
-```
+Database migrations run automatically when the server starts. Applied
+migrations are recorded in the `schema_migrations` table, so startup is
+repeatable and does not drop or overwrite existing data.
 
-This will create the required tables and create the admin user based on your `.env` configuration.
+The admin account is created if it does not exist. If `ADMIN_PASSWORD` changes,
+the existing account's bcrypt hash is updated in place without deleting
+messages.
 
 ### 5. Start the Application
 
@@ -122,7 +122,7 @@ Frontend runs on: http://localhost:5173
 ## Admin Dashboard
 
 1. Go to http://localhost:5173/admin
-2. Login with credentials from your `server/.env` (ADMIN_USERNAME and ADMIN_PASSWORD)
+2. Log in with the admin username and password configured in the server environment
 3. View, read/unread, and delete messages from visitors
 
 ## Features Details
@@ -140,8 +140,8 @@ Frontend runs on: http://localhost:5173
 - Protected API routes
 - Input validation and sanitization
 - Rate limiting
-- CORS configured for local development
-- Sensitive files excluded via .gitignore
+- CORS restricted to the configured frontend origin
+- Sensitive files, database files, and backups excluded via .gitignore
 
 ## Project Structure
 
@@ -164,8 +164,10 @@ portfolio/
 
 ## Notes
 
-- This project runs locally only. No deployment configuration included.
-- Database must be set up locally with PostgreSQL.
-- Admin credentials must be configured in environment variables.
+- The frontend is deployed on Vercel and the API on Render.
+- Production uses a persistent PostgreSQL database; the API refuses to start
+  without `DATABASE_URL`.
+- Admin credentials and cryptographic secrets must be configured in the
+  deployment environment, never in source control.
 - All profile links and personal information are preserved as specified.
 - Original photo is preserved in `client/public/images/profile.jpeg`.

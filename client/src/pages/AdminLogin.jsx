@@ -32,9 +32,14 @@ const AdminLogin = () => {
     
     try {
       const response = await api.post('/api/admin/login', credentials)
-      const data = await response.json()
+      let data = {}
+      try {
+        data = await response.json()
+      } catch {
+        data = {}
+      }
       
-      if (response.ok && data.success) {
+      if (response.ok && data.success && data.token) {
         localStorage.setItem('adminToken', data.token)
         localStorage.setItem('adminUsername', data.username)
         navigate('/admin/dashboard')
@@ -43,7 +48,7 @@ const AdminLogin = () => {
       }
     } catch (error) {
       console.error('Login error:', error)
-      setStatus({ type: 'error', message: 'Failed to connect to server.' })
+      setStatus({ type: 'error', message: 'Unable to connect to the server. Please try again.' })
     } finally {
       setIsLoading(false)
     }
