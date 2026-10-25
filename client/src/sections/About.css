@@ -1,0 +1,46 @@
+.about {
+  background: linear-gradient(to bottom, transparent, rgba(11, 16, 41, 0.5));
+}
+
+[data-theme="light"] .about {
+  background: linear-gradient(to bottom, transparent, rgba(240, 242, 255, 0.5));
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.3s ease;
+}
+
+.about-card:hover {
+  border-color: var(--border-hover);
+}
+
+.about-text {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .about-card {
+    padding: 28px;
+    border-radius: 16px;
+  }
+  .about-text {
+    font-size: 1rem;
+  }
+}
