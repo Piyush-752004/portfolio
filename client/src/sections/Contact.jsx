@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Github, Linkedin, ExternalLink, Send } from 'lucide-react'
+import { Mail, Github, Linkedin, ExternalLink, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 import './Contact.css'
 import { api } from '../utils/api'
 
@@ -8,7 +8,7 @@ const Contact = () => {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   })
   const [status, setStatus] = useState({ type: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -16,58 +16,63 @@ const Contact = () => {
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     })
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (isSubmitting) {
       return
     }
-    
+
     // Basic validation
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       setStatus({ type: 'error', message: 'Please fill in all fields.' })
       return
     }
-    
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(formData.email)) {
       setStatus({ type: 'error', message: 'Please enter a valid email address.' })
       return
     }
-    
+
     setIsSubmitting(true)
     setStatus({ type: '', message: '' })
-    
+
     try {
       const response = await api.post('/api/contact', formData)
-      const data = await response.json()
-      
+      let data = {}
+      try {
+        data = await response.json()
+      } catch {
+        data = {}
+      }
+
       if (response.ok && data.success) {
-        setStatus({ 
-          type: 'success', 
-          message: 'Message sent successfully! Your message has been saved.' 
+        setStatus({
+          type: 'success',
+          message: 'Message sent successfully! Your message has been saved.',
         })
         setFormData({
           name: '',
           email: '',
           subject: '',
-          message: ''
+          message: '',
         })
       } else {
-        setStatus({ 
-          type: 'error', 
-          message: data.error || 'Failed to send message. Please try again.' 
+        setStatus({
+          type: 'error',
+          message: data.error || 'Failed to send message. Please try again.',
         })
       }
     } catch (error) {
       console.error('Error submitting form:', error)
-      setStatus({ 
-        type: 'error', 
-        message: 'Failed to connect to server. Please make sure the backend is running.' 
+      setStatus({
+        type: 'error',
+        message: 'Failed to connect to server. Please make sure the backend is running.',
       })
     } finally {
       setIsSubmitting(false)
@@ -78,8 +83,12 @@ const Contact = () => {
     <section id="contact" className="contact">
       <div className="container">
         <div className="section-header">
+          <span className="section-eyebrow">
+            <Mail size={13} aria-hidden="true" />
+            Contact
+          </span>
           <h2 className="section-title">Get In Touch</h2>
-          <p className="section-subtitle">Let's work together</p>
+          <p className="section-subtitle">Let&apos;s work together</p>
         </div>
         <div className="contact-content">
           <div className="contact-info fade-in">
@@ -141,10 +150,13 @@ const Contact = () => {
               </a>
             </div>
           </div>
+
           <div className="contact-form-container fade-in">
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-group">
-                <label htmlFor="name" className="form-label">Name</label>
+                <label htmlFor="name" className="form-label">
+                  Name
+                </label>
                 <input
                   type="text"
                   id="name"
@@ -152,12 +164,15 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   className="form-input"
+                  autoComplete="name"
                   required
                   disabled={isSubmitting}
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="email" className="form-label">Email</label>
+                <label htmlFor="email" className="form-label">
+                  Email
+                </label>
                 <input
                   type="email"
                   id="email"
@@ -165,12 +180,15 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   className="form-input"
+                  autoComplete="email"
                   required
                   disabled={isSubmitting}
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="subject" className="form-label">Subject</label>
+                <label htmlFor="subject" className="form-label">
+                  Subject
+                </label>
                 <input
                   type="text"
                   id="subject"
@@ -183,7 +201,9 @@ const Contact = () => {
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="message" className="form-label">Message</label>
+                <label htmlFor="message" className="form-label">
+                  Message
+                </label>
                 <textarea
                   id="message"
                   name="message"
@@ -196,8 +216,19 @@ const Contact = () => {
                 ></textarea>
               </div>
               {status.message && (
-                <div className={`form-status ${status.type === 'error' ? 'form-status-error' : 'form-status-success'}`}>
-                  {status.message}
+                <div
+                  className={`form-status ${
+                    status.type === 'error' ? 'form-status-error' : 'form-status-success'
+                  }`}
+                  role={status.type === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                >
+                  {status.type === 'error' ? (
+                    <AlertCircle size={17} aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 size={17} aria-hidden="true" />
+                  )}
+                  <span>{status.message}</span>
                 </div>
               )}
               <button type="submit" className="btn btn-primary form-submit" disabled={isSubmitting}>

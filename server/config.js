@@ -29,6 +29,12 @@ export const config = {
   adminEmail: env.ADMIN_EMAIL?.trim() || 'admin@portfolio.local',
   // Do not trim passwords. Whitespace can be intentional.
   adminPassword: env.ADMIN_PASSWORD || '',
+  // Groq AI assistant (server-side only; never exposed to the browser).
+  groqApiKey: env.GROQ_API_KEY?.trim() || '',
+  groqModel: (env.GROQ_MODEL || 'openai/gpt-oss-120b').trim(),
+  groqApiBaseUrl: (env.GROQ_API_BASE_URL || 'https://api.groq.com/openai/v1')
+    .trim()
+    .replace(/\/+$/, ''),
 };
 
 export function assertServerConfig() {

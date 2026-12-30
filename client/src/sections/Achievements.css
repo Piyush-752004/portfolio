@@ -1,32 +1,57 @@
 .achievements {
-  background: linear-gradient(to bottom, rgba(11, 16, 41, 0.5), transparent);
+  background: linear-gradient(to bottom, rgba(10, 15, 36, 0.55), transparent);
 }
 
 [data-theme="light"] .achievements {
-  background: linear-gradient(to bottom, rgba(240, 242, 255, 0.5), transparent);
+  background: linear-gradient(to bottom, rgba(238, 242, 255, 0.65), transparent);
 }
 
 .achievements-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  max-width: 980px;
+  margin: 0 auto;
 }
 
 .achievement-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 24px;
+  border-radius: 20px;
+  padding: 26px;
   box-shadow: var(--shadow-card);
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  transition: all 0.3s ease;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+  overflow: hidden;
+}
+
+.achievement-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.26s ease;
 }
 
 .achievement-card:hover {
   border-color: var(--border-hover);
   transform: translateY(-4px);
+  box-shadow: 0 18px 46px rgba(2, 6, 20, 0.36);
+}
+
+[data-theme="light"] .achievement-card:hover {
+  box-shadow: 0 18px 42px rgba(15, 23, 60, 0.08);
+}
+
+.achievement-card:hover::before {
+  opacity: 1;
 }
 
 .achievement-icon {
@@ -35,23 +60,41 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(79, 155, 255, 0.2), rgba(124, 58, 237, 0.2));
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.16), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(139, 92, 246, 0.26);
   color: var(--accent-primary);
   flex-shrink: 0;
 }
 
 .achievement-text {
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.72;
+  font-size: 0.96rem;
   flex: 1;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .achievements-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
+}
+
+@media (max-width: 640px) {
   .achievement-card {
-    padding: 20px;
+    padding: 20px 18px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+
+  .achievement-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .achievement-text {
+    font-size: 0.92rem;
   }
 }

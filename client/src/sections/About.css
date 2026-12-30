@@ -1,9 +1,9 @@
 .about {
-  background: linear-gradient(to bottom, transparent, rgba(11, 16, 41, 0.5));
+  background: linear-gradient(to bottom, transparent, rgba(10, 15, 36, 0.55) 18%, rgba(10, 15, 36, 0.55) 82%, transparent);
 }
 
 [data-theme="light"] .about {
-  background: linear-gradient(to bottom, transparent, rgba(240, 242, 255, 0.5));
+  background: linear-gradient(to bottom, transparent, rgba(238, 242, 255, 0.65) 18%, rgba(238, 242, 255, 0.65) 82%, transparent);
 }
 
 .about-content {
@@ -12,35 +12,104 @@
 }
 
 .about-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 40px;
+  border-radius: 26px;
+  padding: 44px 44px 38px;
   box-shadow: var(--shadow-card);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 36px;
+  right: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), transparent);
+}
+
+.about-card-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -140px;
+  right: -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 66%);
+  pointer-events: none;
 }
 
 .about-card:hover {
   border-color: var(--border-hover);
 }
 
-.about-text {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.9;
+.about-card-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
   margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.18), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: var(--accent-primary);
 }
 
-.about-text:last-child {
+.about-text {
+  position: relative;
+  color: var(--text-secondary);
+  font-size: 1.06rem;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+.about-text:last-of-type {
   margin-bottom: 0;
+}
+
+.about-tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.about-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 @media (max-width: 640px) {
   .about-card {
-    padding: 28px;
-    border-radius: 16px;
+    padding: 28px 22px 26px;
+    border-radius: 20px;
   }
+
   .about-text {
     font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .about-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    margin-bottom: 20px;
   }
 }

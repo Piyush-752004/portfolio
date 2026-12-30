@@ -1,0 +1,102 @@
+.ai-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gradient-ai);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(91, 157, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  vertical-align: middle;
+}
+
+.ai-avatar--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.ai-avatar--md {
+  width: 40px;
+  height: 40px;
+}
+
+.ai-avatar--lg {
+  width: 56px;
+  height: 56px;
+}
+
+.ai-avatar--xl {
+  width: 78px;
+  height: 78px;
+}
+
+.ai-avatar-bot {
+  width: 56%;
+  height: 56%;
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(5, 10, 30, 0.25));
+}
+
+.ai-avatar-sparkle {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 38%;
+  height: 38%;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  color: var(--accent-tertiary);
+  box-shadow: 0 0 0 1.5px rgba(125, 211, 252, 0.35);
+  z-index: 2;
+}
+
+.ai-avatar--xl .ai-avatar-sparkle {
+  width: 34%;
+  height: 34%;
+  padding: 5px;
+  top: -5px;
+  right: -5px;
+}
+
+.ai-avatar-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(125, 211, 252, 0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ai-avatar--pulse .ai-avatar-ring {
+  animation: avatarRing 2.8s ease-out infinite;
+}
+
+.ai-avatar--pulse::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 157, 255, 0.3), transparent 65%);
+  filter: blur(6px);
+  z-index: -1;
+  opacity: 0.8;
+}
+
+@keyframes avatarRing {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.75;
+  }
+  75% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}

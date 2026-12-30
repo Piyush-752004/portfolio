@@ -1,0 +1,46 @@
+.ai-page {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(79, 155, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 45% 42% at 100% 100%, rgba(139, 92, 246, 0.12), transparent 70%),
+    var(--bg-primary);
+}
+
+[data-theme="light"] .ai-page {
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(37, 99, 235, 0.1), transparent 65%),
+    radial-gradient(ellipse 45% 42% at 100% 100%, rgba(124, 58, 237, 0.07), transparent 70%),
+    var(--bg-primary);
+}
+
+.ai-page-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-top: var(--navbar-height);
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-page-main > .chat-interface {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.ai-page-main .chat-topbar {
+  background: rgba(10, 15, 36, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+[data-theme="light"] .ai-page-main .chat-topbar {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.ai-page-main .chat-scroll {
+  scrollbar-gutter: auto;
+}

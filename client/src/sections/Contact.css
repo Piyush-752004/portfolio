@@ -1,46 +1,53 @@
 .contact {
-  background: linear-gradient(to bottom, transparent, rgba(11, 16, 41, 0.5));
+  background: linear-gradient(to bottom, transparent, rgba(10, 15, 36, 0.55));
 }
 
 [data-theme="light"] .contact {
-  background: linear-gradient(to bottom, transparent, rgba(240, 242, 255, 0.5));
+  background: linear-gradient(to bottom, transparent, rgba(238, 242, 255, 0.65));
 }
 
 .contact-content {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 4vw, 48px);
   align-items: start;
 }
 
+.contact-info {
+  padding-top: 6px;
+}
+
 .contact-info-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 10px;
   color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .contact-info-description {
   color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 32px;
+  line-height: 1.75;
+  margin-bottom: 26px;
+  max-width: 44ch;
 }
 
 .contact-links {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .contact-link {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
+  gap: 14px;
+  padding: 13px 14px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
-  transition: all 0.2s ease;
+  border-radius: 15px;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .contact-link:hover,
@@ -48,6 +55,12 @@
   background: var(--bg-hover);
   border-color: var(--border-hover);
   transform: translateX(4px);
+  box-shadow: 0 12px 30px rgba(2, 6, 20, 0.28);
+}
+
+[data-theme="light"] .contact-link:hover,
+[data-theme="light"] .contact-link:focus-visible {
+  box-shadow: 0 12px 28px rgba(15, 23, 60, 0.07);
 }
 
 .contact-link:focus-visible {
@@ -59,10 +72,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(79, 155, 255, 0.2), rgba(124, 58, 237, 0.2));
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.16), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(139, 92, 246, 0.22);
   color: var(--accent-primary);
   flex-shrink: 0;
 }
@@ -70,59 +84,84 @@
 .contact-link-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
 }
 
 .contact-link-label {
   font-weight: 600;
+  font-size: 0.88rem;
   color: var(--text-primary);
 }
 
 .contact-link-value {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.83rem;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .contact-form-container {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 32px;
+  border-radius: 24px;
+  padding: 30px;
   box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.contact-form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gradient-start), var(--gradient-mid), transparent);
+  opacity: 0.8;
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .form-label {
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
 }
 
 .form-input,
 .form-textarea {
-  padding: 12px 16px;
+  width: 100%;
+  padding: 12px 14px;
   background: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   resize: vertical;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
 }
 
 .form-input:hover,
@@ -134,50 +173,87 @@
 .form-textarea:focus {
   outline: none;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(79, 155, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(91, 157, 255, 0.16);
+}
+
+.form-input:disabled,
+.form-textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .form-textarea {
-  min-height: 120px;
+  min-height: 128px;
 }
 
 .form-status {
-  padding: 12px 16px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  font-size: 0.87rem;
+  line-height: 1.55;
+}
+
+.form-status svg {
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 .form-status-error {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(239, 68, 68, 0.09);
   color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+[data-theme="light"] .form-status-error {
+  color: #b91c1c;
 }
 
 .form-status-success {
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(16, 185, 129, 0.09);
   color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+[data-theme="light"] .form-status-success {
+  color: #047857;
 }
 
 .form-submit {
   width: 100%;
   justify-content: center;
+  margin-top: 4px;
 }
 
 @media (max-width: 968px) {
   .contact-content {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 34px;
+  }
+
+  .contact-info-description {
+    max-width: none;
   }
 }
 
 @media (max-width: 640px) {
   .contact-form-container {
-    padding: 24px;
-    border-radius: 16px;
+    padding: 22px 18px;
+    border-radius: 18px;
   }
+
+  .contact-link {
+    padding: 12px;
+    gap: 12px;
+  }
+
   .contact-link-value {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .contact-info-title {
+    font-size: 1.3rem;
   }
 }

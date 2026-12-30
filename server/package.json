@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "import-sqlite": "node scripts/import-sqlite.js"
+    "import-sqlite": "node scripts/import-sqlite.js",
+    "check:ai": "node scripts/check-groq.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

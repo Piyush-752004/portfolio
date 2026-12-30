@@ -3,13 +3,15 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:500
 export const api = {
   baseUrl: API_BASE_URL,
   
-  async post(endpoint, data) {
+  async post(endpoint, data, options = {}) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...(options.headers || {}),
       },
       body: JSON.stringify(data),
+      signal: options.signal,
     });
     return response;
   },
