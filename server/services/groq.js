@@ -2,6 +2,37 @@ import { config } from '../config.js';
 import { loadKnowledgeBase } from '../knowledge/loader.js';
 import { buildChatMessages } from '../knowledge/prompt.js';
 
+const FILLER_CORE = String.raw`no\s+(?:more|further|additional|other)\s+(?:info(?:rmation)?|details?|data|context)\b(?:\s+(?:is|are|was|were|has\s+been|have\s+been))?(?:\s+(?:provided|available|given|found|listed|included|supplied|shared|mentioned|documented))?(?:\s+(?:in|from|about|on|for|regarding|here|at)\b[^.!?;,\n)\]]*)?`;
+const FILLER_ONLY_RE = new RegExp(`^(?:${FILLER_CORE})[\\s.!?…:;,-]*$`, 'i');
+const LABEL_FILLER_ONLY_RE = new RegExp(`^[^:\\n]{1,80}:\\s*(?:${FILLER_CORE})[\\s.!?…]*$`, 'i');
+const EMPHASIZED_FILLER_RE = new RegExp(
+  String.raw`(\*\*|__|\*|_|\x60)\s*((?:${FILLER_CORE})\s*[.!?]?)\s*\1`,
+  'gi'
+);
+const PAREN_FILLER_RE = new RegExp(
+  String.raw`\s*[([{]\s*(?:${FILLER_CORE})\s*[.!?]?\s*[)\]}]`,
+  'gi'
+);
+const CLAUSE_FILLER_RE = new RegExp(
+  String.raw`(?:\s+[—–-]\s+|\s*[—–;]\s*|\s*,\s*)(?:${FILLER_CORE})(?=\s*(?:$|[.!?]))`,
+  'gi'
+);
+const SENTENCE_FILLER_RE = new RegExp(
+  String.raw`(^|[.!?]\s+)(?:${FILLER_CORE})[.!?]?`,
+  'gi'
+);
+const DISCLAIMER_PATTERNS = [
+  /\b(?:not|isn't|aren't|wasn't|weren't|doesn't|does not|do not|don't|cannot|can't|no)\b[^.!?\n]*\b(?:included|documented|available|provided|specified|mentioned|listed|covered|given|stated|confirmed|mention|document|specify|provide|include|list|state|in (?:his|the) (?:profile|knowledge base)|part of (?:his|the) (?:profile|knowledge base))\b/i,
+  /\bknowledge base\b[^.!?\n]*\b(?:does not|doesn't|has no|contains no|doesn't include|does not include|doesn't mention|does not mention)\b/i,
+];
+const EMPTY_FILLER_FALLBACK = "That specific detail is not included in Piyush's profile.";
+const GENERIC_INTRO_RE =
+  /^(?:Certainly|Sure|Of course|Absolutely|Great question|Good question|Happy to help|Thanks for asking)[!.…,:-]+\s*/i;
+const GENERIC_INTRO_SENTENCE_RE =
+  /^(?:Here(?:'s| is| are)\s+(?:everything\s+you\s+need\s+to\s+know|what\s+you\s+need\s+to\s+know|a\s+(?:quick|brief|concise|complete)\s+(?:overview|summary|breakdown|answer))[^.!?\n]*[.!?:]\s*)/i;
+const CLOSING_SENTENCE_RE =
+  /(?:^|\s)(?:Let me know if you(?:'d| would)?(?:\s+like|\s+need|\s+want|\s+have)[^.!?\n]*[.!?]?|Feel free to (?:ask|reach out)[^.!?\n]*[.!?]?|I hope this helps[^.!?\n]*[.!?]?|Is there anything else[^.!?\n]*[.!?]?|Would you like me to[^.!?\n]*[.!?]?)/gi;
+
 const MODELS_TTL_MS = 10 * 60 * 1000;
 const PREFERRED_MODEL = 'openai/gpt-oss-120b';
 // Only used when the preferred model is missing from the account's live model
@@ -205,9 +236,9 @@ function buildRequestPayload(model, messages) {
   const payload = {
     model,
     messages,
-    temperature: 0.5,
+    temperature: 0.3,
     top_p: 0.9,
-    max_completion_tokens: 1200,
+    max_completion_tokens: 1600,
     stream: false,
   };
 
@@ -269,14 +300,162 @@ function mapGroqCompletionError({ status, data, retryAfterHeader }) {
   });
 }
 
-function sanitizeReply(content) {
+function lineTextForFillerCheck(line) {
+  return line
+    .replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '')
+    .replace(/\*\*|__|[*_`~]/g, '')
+    .replace(/^[([{]\s*/, '')
+    .replace(/\s*[)\]}]$/, '')
+    .trim();
+}
+
+function isFillerOnlyLine(line) {
+  const cleaned = lineTextForFillerCheck(line);
+  if (!cleaned) {
+    return false;
+  }
+  return FILLER_ONLY_RE.test(cleaned) || LABEL_FILLER_ONLY_RE.test(cleaned);
+}
+
+function stripInlineFiller(line) {
+  return line
+    .replace(EMPHASIZED_FILLER_RE, '$2')
+    .replace(PAREN_FILLER_RE, '')
+    .replace(CLAUSE_FILLER_RE, '')
+    .replace(SENTENCE_FILLER_RE, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+function stripClosingSentences(line) {
+  return line
+    .replace(CLOSING_SENTENCE_RE, ' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+function stripGenericIntro(line) {
+  return line
+    .replace(GENERIC_INTRO_RE, '')
+    .replace(GENERIC_INTRO_SENTENCE_RE, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+function isDisclaimerLikeLine(line) {
+  const cleaned = lineTextForFillerCheck(line);
+  if (cleaned.length < 12) {
+    return false;
+  }
+  return DISCLAIMER_PATTERNS.some((pattern) => pattern.test(cleaned));
+}
+
+function disclaimerKey(line) {
+  return line
+    .replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '')
+    .replace(/[*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?]+$/, '');
+}
+
+/**
+ * Remove placeholder/meta filler such as "No more info provided" and repeated
+ * availability disclaimers from a model reply. Returns an empty string only
+ * when the raw model content itself was empty.
+ */
+export function sanitizeReply(content) {
   if (typeof content !== 'string') {
     return '';
   }
-  return content
-    .replace(/^\s+|\s+$/g, '')
+
+  const original = content.replace(/\r\n?/g, '\n').trim();
+  if (!original) {
+    return '';
+  }
+
+  const output = [];
+  const seenDisclaimers = new Set();
+  let inCodeFence = false;
+  let sawContentLine = false;
+
+  for (const rawLine of original.split('\n')) {
+    const trimmed = rawLine.trim();
+
+    if (trimmed.startsWith('```')) {
+      inCodeFence = !inCodeFence;
+      output.push(rawLine);
+      sawContentLine = true;
+      continue;
+    }
+
+    if (inCodeFence) {
+      output.push(rawLine);
+      continue;
+    }
+
+    if (!trimmed) {
+      output.push('');
+      continue;
+    }
+
+    if (isFillerOnlyLine(trimmed)) {
+      continue;
+    }
+
+    let cleanedLine = stripInlineFiller(rawLine);
+    if (!cleanedLine) {
+      continue;
+    }
+
+    if (!sawContentLine) {
+      cleanedLine = stripGenericIntro(cleanedLine);
+      if (!cleanedLine) {
+        continue;
+      }
+    }
+
+    cleanedLine = stripClosingSentences(cleanedLine);
+    if (!cleanedLine) {
+      continue;
+    }
+
+    const withoutBullet = cleanedLine.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '');
+    if (!withoutBullet || /^[\s.!?:;,-]*$/.test(withoutBullet)) {
+      continue;
+    }
+
+    if (isDisclaimerLikeLine(cleanedLine)) {
+      const key = disclaimerKey(cleanedLine);
+      if (seenDisclaimers.has(key)) {
+        continue;
+      }
+      seenDisclaimers.add(key);
+    }
+
+    output.push(cleanedLine);
+    sawContentLine = true;
+  }
+
+  let cleaned = output
+    .join('\n')
+    .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
-    .slice(0, 8000);
+    .trim();
+
+  // Collapse identical adjacent sentences (for example, a repeated disclaimer).
+  let previous;
+  do {
+    previous = cleaned;
+    cleaned = cleaned.replace(/([^.!?\n]{12,}[.!?])(?:\s+\1)+/gi, '$1');
+  } while (cleaned !== previous);
+
+  if (!cleaned) {
+    return EMPTY_FILLER_FALLBACK;
+  }
+
+  return cleaned.slice(0, 8000).trim();
 }
 
 /**

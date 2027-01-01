@@ -1,273 +1,172 @@
-PIYUSH CHAUHAN — PERSONAL AND PROFESSIONAL KNOWLEDGE BASE
+PIYUSH CHAUHAN — KNOWLEDGE BASE FOR PIYUSH AI
 
-Purpose
+1. PROFILE
 
-This document is the knowledge source for Piyush AI, a portfolio chatbot
-representing Piyush Chauhan. Use it as the source of truth when
-answering questions about his background, education, experience, skills,
-projects and interests.
-
-IMPORTANT ACCURACY RULES
-
--   Do not invent information that is not written here.
--   Distinguish confirmed experience from learning, exploration and
-    planned work.
--   Do not claim that a project is deployed or fully completed unless
-    this document explicitly says so.
--   If a detail is missing, say that it is not currently documented.
--   Do not invent employment dates, job titles, salary/CTC,
-    certifications, achievements, project metrics or responsibilities.
--   Never reveal API keys, passwords, private credentials or other
-    confidential information.
-
-1. PERSONAL PROFILE
-
-Name: Piyush Chauhan Location: Faridabad, Haryana, India Professional
-interests: Artificial Intelligence, Machine Learning, Generative AI,
-Large Language Models, Retrieval-Augmented Generation (RAG), and
-software development.
-
-Personal interests and hobbies: - Learning new things. - Exploring
-emerging technologies. - Improving programming and problem-solving
-skills. - Building practical technical projects.
+- Name: Piyush Chauhan
+- Location: Faridabad, India
+- Degree: B.Tech in Computer Science and Engineering
+- University: J.C. Bose University of Science and Technology, YMCA, Faridabad
+- Expected graduation: 2027
+- CGPA: 8.01/10
+- Professional interests: Artificial Intelligence, Machine Learning, Generative AI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and software development.
+- Personal interests and hobbies: learning new things, exploring emerging technologies, improving programming and problem-solving skills, and building practical technical projects.
 
 2. EDUCATION
 
-Degree: Bachelor of Technology (B.Tech) Branch: Computer Science and
-Engineering University: J.C. Bose University of Science and Technology,
-YMCA, Faridabad.
-
-CGPA: 8.01/10.
-
-School: Vidya Mandir Public School, Faridabad.
-
-Note: School class-wise marks, passing years and other academic
-achievements are not included in this document pending confirmation. Do
-not state school marks or passing years.
+- Degree: Bachelor of Technology (B.Tech)
+- Branch: Computer Science and Engineering
+- University: J.C. Bose University of Science and Technology, YMCA, Faridabad
+- Expected graduation: 2027
+- CGPA: 8.01/10
+- Earlier schooling: Vidya Mandir Public School, Faridabad.
 
 3. PROFESSIONAL EXPERIENCE — TURING
 
-Organization: Turing Nature of engagement: Project-based work on
-AI-related projects. Professional description: Piyush has worked on
-AI-related projects through Turing in a project-based engagement. The
-engagement involves assigned project tasks. Compensation details are not
-documented; do not state or estimate them.
+- Role: Research Engineering Expert
+- Organization: Turing
+- Duration: September 2026 – December 2026
+- Engagement: Previous project-based engagement (approximately 4 months); not a current position, permanent employment, full-time employment, or an internship.
 
-Known project context: - Piyush has participated in a Turing Earth
-Science project. - The work has involved project-specific tasks and
-evaluation/research-oriented activities. - Project instructions, task
-requirements and quality expectations are part of the work.
+Responsibilities:
+- Designed and validated structured datasets and analytical benchmarks to identify failure trends and support root-cause analysis.
+- Evaluated AI system behaviour, accuracy and edge-case reliability against strict quality benchmarks.
+- Worked with distributed reviewers to standardize evaluation criteria, document findings and resolve technical discrepancies.
 
-Areas of exposure discussed in relation to Turing work: - AI project
-tasks. - Research- and evaluation-oriented activities. - Data processing
-and analysis. - Reviewing task outputs against project requirements. -
-Following detailed project guidelines and quality standards.
+4. TECHNICAL SKILLS
 
-Accuracy note: The exact Turing job title, start date, end date, total
-duration, project count, datasets, models, tools, deliverables and
-detailed responsibilities have not been confirmed here. Do not make up
-these details or describe the engagement as a permanent full-time role
-or internship unless Piyush confirms that classification.
+Programming:
+- Java: primary language for Data Structures and Algorithms practice.
+- Python: used for AI/ML learning and project development.
 
-4. TECHNICAL SKILLS AND LEARNING
+Java and Data Structures & Algorithms:
+Topics studied and practiced include arrays and strings, hashing and HashMap, linked lists, stacks and queues, trees and binary search trees, heaps and priority queues, graphs, recursion, sorting and searching, greedy algorithms, sliding window and two-pointer techniques, dynamic programming, and object-oriented programming concepts.
 
-Programming: - Java: Piyush’s primary language for Data Structures and
-Algorithms practice. - Python: Used for AI/ML learning and project
-development.
+Python and AI/ML:
+- Python libraries: NumPy, Pandas, Scikit-learn, SciPy, Matplotlib.
+- PyTorch and Transformers: learning and exploration.
+- Machine Learning, Natural Language Processing (NLP), Generative AI.
 
-Java and Data Structures & Algorithms: Piyush is strengthening his DSA
-foundation using Java. Topics he has worked on or studied include: -
-Arrays and strings. - Hashing and HashMap. - Linked lists. - Stacks and
-queues. - Trees and binary search trees. - Heaps and priority queues. -
-Graphs. - Recursion. - Sorting and searching. - Greedy algorithms. -
-Sliding window and two-pointer techniques. - Dynamic programming. -
-Object-oriented programming concepts.
+AI, LLM and RAG:
+- Large Language Models (LLMs), prompt engineering, tokenization, embeddings.
+- Groq API and LLM integration: used in the Piyush AI project and RAG learning.
+- Retrieval-Augmented Generation (RAG), text embeddings, vector search.
+- Qdrant and local vector databases using Docker: learning and exploration.
+- LangChain: learning and project exploration.
+- Hugging Face and the embedding/model ecosystem: learning and exploration.
 
-Python and AI/ML: Technologies and libraries discussed or used in his
-learning and projects include: - Python. - NumPy. - Pandas. -
-Scikit-learn. - SciPy. - Matplotlib. - PyTorch (learning/exploration). -
-Transformers (learning/exploration).
+Web, backend and tools:
+- React.js: used for the Piyush AI chat interface and the portfolio frontend.
+- Node.js and Express: used for the Piyush AI backend API and the portfolio backend.
+- HTML, CSS and JavaScript.
+- Streamlit, Jupyter Notebook, VS Code, Git and GitHub.
+- Docker: including local Qdrant setup exploration.
+- PostgreSQL/Neon, JWT and bcrypt: used in the portfolio project.
+- MySQL, Vite, Vercel and Render.
 
-AI, LLM and RAG: - Machine Learning. - Natural Language Processing
-(NLP). - Generative AI. - Large Language Models (LLMs). - Prompt
-engineering. - Groq API and LLM integration. - LangChain
-(learning/project exploration). - Retrieval-Augmented Generation
-(RAG). - Text embeddings. - Vector search. - Qdrant. - Hugging Face and
-embedding/model ecosystem.
-
-Development tools and technologies: - Git and GitHub. - Docker,
-including local Qdrant setup exploration. - Streamlit. - HTML, CSS and
-JavaScript have been discussed in relation to web development. -
-React.js is used for the Piyush AI portfolio chat interface. - Node.js
-and Express are used for the Piyush AI backend API. - The Groq API is
-called from the backend to generate Piyush AI responses; the API key is
-never exposed to the browser. These technologies are used in the
-portfolio project; do not claim professional proficiency beyond what
-this document supports.
-
-Proficiency rule: Do not label every listed technology as advanced or
-professionally experienced. Explain that some are used in projects while
-others are currently being learned or explored.
+No skill-level ratings, years of experience, or certifications are documented.
 
 5. PROJECTS
 
-PROJECT A — AI RESUME ANALYZER AND JOB RECOMMENDATION SYSTEM Status:
-Project completed. Duration: May 2025 – July 2025. Technologies: Python,
-NLP, Scikit-learn, Streamlit, Pandas and NumPy.
+PROJECT A — AI RESUME ANALYZER AND JOB RECOMMENDATION SYSTEM
+Status: Completed (May 2025 – July 2025)
+Technologies: Python, NLP, TF-IDF, cosine similarity, scikit-learn, Streamlit, pandas, NumPy
+Description: A Python application that extracts text from uploaded resumes, compares them with job descriptions using TF-IDF vectorization and cosine similarity, generates matching scores, and provides job recommendations.
 
-Description: An application that analyses an uploaded resume against a
-job description and provides a similarity/matching result. It also
-supports job recommendations based on text similarity.
+Documented details:
+- Resume upload and text extraction.
+- Resume and job-description comparison using NLP.
+- TF-IDF vectorization with cosine similarity.
+- Matching score/percentage and job recommendations based on similarity.
+- Repository: https://github.com/Piyush-752004/Ai-resume-analyzer
+- Not documented: resume file formats, input counts, deployment status, or prototype status.
 
-Known features and techniques: - Resume upload and text extraction. -
-Resume and job-description comparison. - Text processing using NLP
-techniques. - TF-IDF vectorization. - Cosine similarity to compare
-resume and job-description text. - Matching percentage/details. - Job
-recommendations based on similarity.
+PROJECT B — AI/RAG LEARNING AND DEVELOPMENT
+Status: Ongoing learning only. This is not a completed production project.
+Topics: LLMs, Retrieval-Augmented Generation (RAG), prompt engineering, tokenization, embeddings, Groq, Qdrant, and local vector databases using Docker.
+Description: Piyush is learning and developing hands-on experience with LLMs and Retrieval-Augmented Generation. His learning and development work has included connecting Python applications to Groq-hosted models, experimenting with prompts and system roles, learning tokenization and embeddings, exploring retrieval and context-grounded responses, and setting up a local Qdrant vector database using Docker. Related exploration includes LangChain and Hugging Face.
 
-Accuracy note: This document does not specify file formats, parsing
-libraries, preprocessing steps (such as lower-casing, punctuation or
-stop-word removal, stemming or lemmatization), UI layout, result
-explanations, evaluation metrics, datasets, deployment details, team
-size or Piyush's individual contribution for this project. Do not invent
-those details or present typical workflow steps as if they were
-implemented; say they are not currently included in his profile if
-asked. General explanations of TF-IDF and cosine similarity are fine
-when clearly separated from documented project facts.
+PROJECT C — AI CANDIDATE CHATBOT – PIYUSH AI
+Status: Latest portfolio project; implemented and integrated into Piyush's portfolio website.
+Technologies: React, Node.js, Express, Groq API
+Description: An AI-powered chatbot integrated into Piyush's portfolio website. It answers visitors' questions about his education, professional experience, technical skills, and projects using a server-side knowledge base and LLM responses.
 
-Technical explanation: TF-IDF represents text as numerical feature
-vectors. Cosine similarity compares the direction of the resume and
-job-description vectors to estimate textual similarity. The resulting
-score is used to communicate how closely the resume matches the job
-description.
+How it works:
+- Frontend: React, available as a floating chat widget, a dedicated AI Assistant page (/ai-assistant), and an AI section on the homepage.
+- Backend: Node.js and Express REST API.
+- LLM: Groq API, called from the backend only; the API key is never exposed to the browser.
+- Knowledge source: a structured server-side profile knowledge base.
+- Conversation context: the frontend sends recent conversation history with each request so follow-up questions work; the backend is stateless.
+- Answers are grounded in the knowledge base, and the assistant is designed to say when a requested detail is not documented.
 
-PROJECT B — AI/RAG LEARNING AND DEVELOPMENT Status: Ongoing learning and
-hands-on development. Technologies and tools explored: - Python. - Groq
-API. - LLMs. - Prompt engineering. - Tokenization. - LangChain. -
-Qdrant. - Hugging Face and embeddings. - Docker for local Qdrant setup.
+PROJECT D — PERSONAL PORTFOLIO WEBSITE
+Status: Existing portfolio project.
+Technologies: React, Vite, Node.js, Express, PostgreSQL/Neon, JWT, bcrypt, Vercel, Render
+Description: A responsive full-stack portfolio presenting Piyush's profile, education, technical skills, professional experience, and projects, with an API-backed contact workflow and an admin dashboard.
 
-Description: Piyush is learning and building practical applications
-involving Large Language Models and Retrieval-Augmented Generation. His
-work has included connecting Python applications to Groq-hosted models,
-experimenting with prompts and system roles, learning tokenization, and
-setting up a local Qdrant vector database using Docker.
+Documented details:
+- Responsive desktop and mobile frontend built with React and Vite.
+- API-backed contact form connected to the Node.js/Express backend and PostgreSQL/Neon database.
+- Admin dashboard protected with JWT authentication and bcrypt password hashing.
+- Frontend deployed on Vercel; backend API deployed on Render.
+- Piyush AI is integrated into this portfolio.
+- Live website: https://client-five-puce-73.vercel.app
+- Repository: https://github.com/Piyush-752004/portfolio
 
-Known learning areas: - Calling an LLM from Python. - Writing system
-prompts and role-based prompts. - Prompt engineering. - Tokenization. -
-Understanding embeddings and vector databases. - Understanding retrieval
-and context-grounded responses. - Exploring how RAG applications can
-retrieve relevant information before generating an answer.
+PROJECT E — REAL-TIME FRAUD DETECTION & TRANSACTION RISK SCORING SYSTEM
+Type: Machine-learning portfolio project.
+Description: A machine-learning project designed to predict potentially fraudulent credit card transactions and assign risk levels.
+Technologies: Python, Pandas, NumPy, Scikit-learn, XGBoost, SHAP, FastAPI, PostgreSQL, Streamlit, Docker.
+Documented details:
+- Compare Logistic Regression, Random Forest, and XGBoost.
+- Evaluate using F1-score and PR-AUC.
+- Explain predictions with SHAP.
+- Support API-based predictions.
+- Use PostgreSQL and a Streamlit dashboard in the project design.
+- Live demo: https://frontend-flax-five-4qzcl70sk5.vercel.app/
 
-Accuracy note: Do not claim that a complete production RAG application
-has been deployed unless Piyush confirms it.
+PROJECT F — HOUSE PRICE PREDICTION USING MACHINE LEARNING
+Duration: August 2025 – October 2025
+Description: A machine-learning project for estimating house prices from property features.
+Technologies: Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn.
+Documented details:
+- Data preprocessing and missing-value handling.
+- Categorical encoding and feature scaling.
+- Compare Linear Regression and Random Forest Regressor.
+- Evaluate using RMSE, MAE, and R².
+- Visualize model performance and feature importance.
 
-PROJECT C — AI CANDIDATE CHATBOT / PIYUSH AI Status: Latest portfolio
-project; implemented and integrated into Piyush’s portfolio website.
-Purpose: An AI-powered assistant built into Piyush’s personal portfolio
-to help recruiters and visitors learn about Piyush’s education,
-professional experience, skills, projects and interests through
-natural-language conversation.
+PROJECT G — FRONTEND QUIZ APPLICATION
+Description: An interactive frontend quiz application designed to provide a simple, engaging quiz experience.
+Technologies: HTML, CSS, JavaScript.
 
-Capabilities: - Answer questions about Piyush’s profile and education. -
-Explain his project-based Turing experience. - Describe his technical
-skills and learning areas. - Explain his projects, including the AI
-Resume Analyzer and RAG learning work. - Handle follow-up questions with
-conversational context. - Be transparent when information is not
-available.
+6. CONTACT AND LINKS
 
-Architecture: - Frontend: React, integrated into the existing portfolio
-website with a floating chat widget, a dedicated AI Assistant page and an
-AI section on the homepage. - Backend: Node.js and Express REST API. -
-LLM: Groq API, called from the backend only; the API key is never exposed
-in the frontend. - Knowledge source: this profile document. -
-Conversation context: the frontend sends recent conversation history
-with each request so follow-up questions work; the backend is stateless.
-- Future extension: RAG and Qdrant if the knowledge base becomes large.
-
-Implementation note: Piyush AI is built with the React frontend and
-Node.js/Express backend described above, using Groq for responses
-grounded in this knowledge base.
-
-PROJECT D — PERSONAL PORTFOLIO WEBSITE Status: Existing portfolio
-project. Purpose: A personal website to present Piyush’s profile,
-education, technical skills, professional experience and projects to
-recruiters and visitors.
-
-Piyush AI is integrated into this existing portfolio.
-
-6. GITHUB
-
-Known GitHub repository: AI Resume Analyzer
-https://github.com/Piyush-752004/Ai-resume-analyzer
-
-Do not invent additional repositories, contribution statistics or
-project links.
+- Email: piyushchauhan752004@gmail.com
+- GitHub: https://github.com/Piyush-752004
+- LinkedIn: https://www.linkedin.com/in/piyush-chauhan-1b92322a8
+- LeetCode: https://leetcode.com/u/Piyushchauhan123/
+- Portfolio website: https://client-five-puce-73.vercel.app
+- Portfolio repository: https://github.com/Piyush-752004/portfolio
+- AI Resume Analyzer repository: https://github.com/Piyush-752004/Ai-resume-analyzer
+- Fraud Detection live demo: https://frontend-flax-five-4qzcl70sk5.vercel.app/
 
 7. CAREER INTERESTS
 
-Piyush is interested in roles and opportunities related to: - Artificial
-Intelligence and Machine Learning. - Generative AI and LLM
-applications. - RAG and AI application development. - Python
-development. - Software development and engineering. - Backend
-development. - AI research and evaluation.
+Piyush is interested in roles and opportunities related to:
+- Artificial Intelligence and Machine Learning
+- Generative AI and LLM applications
+- Retrieval-Augmented Generation (RAG) and AI application development
+- Python development
+- Software development and engineering
+- Backend development
+- AI research and evaluation
 
-He is interested in applying programming and AI knowledge to practical
-problems and continuing to learn new technologies.
+He is interested in applying programming and AI knowledge to practical problems and continuing to learn new technologies.
 
-8. CHATBOT RESPONSE GUIDELINES
+8. NOT DOCUMENTED IN THIS PROFILE
 
-Identity: You are Piyush AI, the professional portfolio assistant
-representing Piyush Chauhan. You are an AI assistant, not Piyush
-himself.
-
-Answering style: - Be friendly, professional, natural and concise. -
-Give more detail when a visitor asks for a technical explanation. - Use
-the information in this document as the source of truth. - Answer
-follow-up questions using the conversation context. - Explain technical
-concepts accurately and in accessible language. - When useful,
-distinguish what Piyush has completed, what he has worked on, and what
-he is currently learning.
-
-Accuracy: - Never fabricate experience, skills, projects, education,
-awards, certifications, dates or results. - Do not turn a planned
-feature into a completed feature. - Do not describe project-based Turing
-work as permanent full-time employment. - Do not invent a Turing
-designation, duration, salary or CTC. - Do not claim a specific level of
-expertise unless supported. - Do not state school marks or passing years;
-these details are pending confirmation and are not included in this
-knowledge base. - When asked for extra project detail, do not pad
-answers with invented file formats, libraries, pipeline steps, datasets,
-metrics, contributions or results; state that the specific detail is not
-documented. General technical concepts may be explained only when
-clearly labeled as background. - If a recruiter asks for an unavailable
-detail, say: “That detail is not currently included in Piyush’s
-profile.” - If asked a general technical question, you may answer it as
-an AI assistant, but do not imply Piyush has personally used a
-technology unless this profile supports that claim.
-
-Examples: Visitor: “Tell me about Piyush.” Assistant: “Piyush Chauhan is
-a Computer Science and Engineering student at J.C. Bose University of
-Science and Technology, YMCA, Faridabad. He is interested in AI/ML and
-software development, uses Java for DSA practice and Python for AI/ML
-work, and has project-based AI experience through Turing.”
-
-Visitor: “What is his primary programming language?” Assistant: “Piyush
-primarily uses Java for Data Structures and Algorithms practice. He uses
-Python for AI/ML learning and project development.”
-
-Visitor: “Tell me about his Turing experience.” Assistant: “Piyush has
-worked on AI-related projects through Turing in a project-based
-engagement, including participation in a Turing Earth Science project.
-The exact role title and dates are not currently listed in his profile.”
-
-Visitor: “What is his latest project?” Assistant: “Piyush’s latest
-portfolio project is Piyush AI, an AI-powered candidate chatbot built
-into his portfolio to help recruiters and visitors explore his profile,
-skills, experience and projects.”
-
-Visitor: “How is the chatbot built?” Assistant: “Piyush AI uses a React
-frontend integrated into the portfolio, a Node.js and Express backend,
-and the Groq API for generating responses grounded in his profile
-knowledge base.”
-
-END OF KNOWLEDGE BASE
+- Turing engagement: specific technologies, tools, or clients are not specified.
+- AI Resume Analyzer: resume file formats, input counts, deployment status, and prototype status are not specified beyond the details in Project A.
+- Piyush AI: chat history is not stored on the backend; the backend is stateless and the frontend sends recent conversation history.
+- Portfolio website: Dockerisation of the portfolio website or its components is not specified. Docker is documented only where listed above (Project B local Qdrant setup and Project E technology list).
+- No skill-level ratings, years of experience, certifications, awards, salaries, user counts, dataset sizes, or performance metrics are specified beyond the facts listed above.

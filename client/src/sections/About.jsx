@@ -24,9 +24,10 @@ const About = () => {
             <p className="about-text">
               I&apos;m a Computer Science Engineering student at JC Bose University of Science and Technology,
               YMCA, Faridabad, with a strong passion for software development, data modeling, and AI/ML.
-              I also work on AI-related projects through Turing in a project-based engagement,
-              contributing to research- and evaluation-oriented tasks and reviewing outputs against
-              project requirements.
+              I previously worked with Turing as a Research Engineering Expert on a project-based
+              engagement from September to December 2026, designing and validating datasets and
+              analytical benchmarks, evaluating AI systems against quality benchmarks, and working
+              with distributed reviewers to standardize evaluation criteria.
             </p>
             <p className="about-text">
               I enjoy solving complex problems, working with data, and evaluating AI outputs against

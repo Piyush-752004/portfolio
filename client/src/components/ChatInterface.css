@@ -703,6 +703,40 @@
   color: var(--text-primary);
 }
 
+.message-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-hover);
+}
+
+.message-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.message-table th,
+.message-table td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.message-table th {
+  background: rgba(91, 157, 255, 0.08);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.message-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .message-code-block {
   border-radius: 12px;
   background: #060b1c;

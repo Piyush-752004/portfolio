@@ -21,23 +21,36 @@ const Experience = () => {
                 <Briefcase size={25} />
               </div>
               <div className="experience-info">
-                <h3 className="experience-role">Project-Based AI Work</h3>
+                <h3 className="experience-role">Research Engineering Expert</h3>
                 <p className="experience-company">
                   <Building2 size={16} aria-hidden="true" />
                   Turing
                 </p>
-                <p className="experience-duration">
-                  <span className="experience-duration-dot" aria-hidden="true"></span>
-                  Project-based engagement
-                </p>
+                <div className="experience-meta">
+                  <span className="experience-duration">
+                    <span className="experience-duration-dot" aria-hidden="true"></span>
+                    September 2026 – December 2026
+                  </span>
+                  <span className="experience-engagement">
+                    Previous project-based engagement · approximately 4 months
+                  </span>
+                </div>
               </div>
             </div>
             <div className="experience-body">
               <ul className="experience-list">
-                <li>Work on AI-related project tasks through a project-based engagement with Turing</li>
-                <li>Participated in a Turing Earth Science project</li>
-                <li>Contribute to research- and evaluation-oriented activities and data processing</li>
-                <li>Review task outputs against project requirements and quality standards</li>
+                <li>
+                  Designed and validated structured datasets and analytical benchmarks to identify
+                  failure trends and support root-cause analysis.
+                </li>
+                <li>
+                  Evaluated AI system behaviour, accuracy, and edge-case reliability against strict
+                  quality benchmarks.
+                </li>
+                <li>
+                  Worked with distributed reviewers to standardize evaluation criteria, document
+                  findings, and resolve technical discrepancies.
+                </li>
               </ul>
             </div>
           </div>

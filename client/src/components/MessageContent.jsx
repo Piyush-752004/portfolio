@@ -39,6 +39,31 @@ function isBlockStart(line) {
   )
 }
 
+function splitTableRow(line) {
+  let trimmed = line.trim()
+  if (trimmed.startsWith('|')) trimmed = trimmed.slice(1)
+  if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1)
+  return trimmed.split('|').map((cell) => cell.trim())
+}
+
+function isTableSeparator(line) {
+  const trimmed = line.trim()
+  if (!trimmed.includes('|')) return false
+  const cells = splitTableRow(trimmed)
+  if (cells.length < 2) return false
+  return cells.every((cell) => /^:?-{2,}:?$/.test(cell))
+}
+
+function isTableHeader(lines, index) {
+  const line = lines[index]
+  if (!line || !line.includes('|')) return false
+  const nextLine = lines[index + 1]
+  if (!nextLine || !isTableSeparator(nextLine)) return false
+  const headers = splitTableRow(line)
+  const separators = splitTableRow(nextLine)
+  return headers.length >= 2 && headers.length === separators.length
+}
+
 /**
  * Convert a lightweight subset of Markdown into React elements.
  * No HTML is injected, so model output cannot introduce markup or scripts.
@@ -78,6 +103,23 @@ export function parseMessageBlocks(rawText) {
       continue
     }
 
+    if (isTableHeader(lines, index)) {
+      const headers = splitTableRow(line)
+      index += 2
+      const rows = []
+      while (index < lines.length) {
+        const rowLine = lines[index]
+        const rowTrimmed = rowLine.trim()
+        if (!rowTrimmed || !rowTrimmed.includes('|')) break
+        if (isBlockStart(rowLine) || isTableHeader(lines, index)) break
+        const cells = splitTableRow(rowLine)
+        rows.push(headers.map((_, cellIndex) => cells[cellIndex] || ''))
+        index += 1
+      }
+      blocks.push({ type: 'table', headers, rows })
+      continue
+    }
+
     const unorderedMatch = trimmed.match(/^[-*•]\s+(.+)$/)
     if (unorderedMatch) {
       const items = []
@@ -105,7 +147,12 @@ export function parseMessageBlocks(rawText) {
     }
 
     const paragraphLines = []
-    while (index < lines.length && lines[index].trim() && !isBlockStart(lines[index])) {
+    while (
+      index < lines.length &&
+      lines[index].trim() &&
+      !isBlockStart(lines[index]) &&
+      !isTableHeader(lines, index)
+    ) {
       paragraphLines.push(lines[index].trim())
       index += 1
     }
@@ -144,6 +191,33 @@ const MessageContent = ({ text }) => {
             <h4 className="message-heading" key={index}>
               {renderInline(block.text)}
             </h4>
+          )
+        }
+
+        if (block.type === 'table') {
+          return (
+            <div className="message-table-wrap" key={index}>
+              <table className="message-table">
+                <thead>
+                  <tr>
+                    {block.headers.map((header, cellIndex) => (
+                      <th key={cellIndex}>{renderInline(header)}</th>
+                    ))}
+                  </tr>
+                </thead>
+                {block.rows.length > 0 && (
+                  <tbody>
+                    {block.rows.map((row, rowIndex) => (
+                      <tr key={rowIndex}>
+                        {row.map((cell, cellIndex) => (
+                          <td key={cellIndex}>{renderInline(cell)}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                )}
+              </table>
+            </div>
           )
         }
 
